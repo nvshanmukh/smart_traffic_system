@@ -1,0 +1,16 @@
+detection:
+  model_path: "yolov8n.pt"
+  confidence_threshold: 0.5
+  vehicle_classes: [2, 3, 5, 7]  
+  image_size: [640, 640]
+
+preprocessing:
+  normalize: true
+  resize: true
+  target_size: [640, 640]
+
+feature_extraction:
+  extract_vehicle_count: true
+  extract_density: true
+  extract_queue_length: true
+  extract_occupancy_ratio: true

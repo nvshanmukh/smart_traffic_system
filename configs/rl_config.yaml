@@ -1,0 +1,30 @@
+training:
+  num_episodes: 1000
+  max_steps_per_episode: 3600
+  save_frequency: 100
+  
+agent:
+  algorithm: "DQN"
+  learning_rate: 0.001
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_min: 0.01
+  epsilon_decay: 0.995
+  batch_size: 64
+  buffer_size: 50000
+  target_update_frequency: 100
+  hidden_dims: [128, 128]
+
+environment:
+  num_lanes: 4
+  max_vehicles_per_lane: 50
+  min_green_time: 10
+  max_green_time: 60
+  yellow_duration: 3
+  
+reward:
+  wait_time_weight: 0.1
+  queue_weight: 1.0
+  throughput_weight: 0.5
+  starvation_penalty: 100.0
+  switch_penalty: 5.0
